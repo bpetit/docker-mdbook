@@ -5,7 +5,9 @@ RUN rm -f /etc/apt/apt.conf.d/docker-clean
 RUN echo 'Binary::apt::APT::Keep-Downloaded-Packages "true";' > /etc/apt/apt.conf.d/keep-cache
     
 RUN cargo install mdbook
+RUN cargo install mdbook-mermaid
 
 FROM debian:bookworm-slim
 
 COPY --from=builder /usr/local/cargo/bin/mdbook /usr/bin/mdbook
+COPY --from=builder /usr/local/cargo/bin/mdbook-mermaid /usr/bin/mdbook-mermaid
